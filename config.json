@@ -40,6 +40,11 @@
       "showStatus": false,
       "items": [
         {
+          "name": "Invoice & Billing",
+          "icon": "📝",
+          "url": "https://app.gstbill.in"
+        },
+        {
           "name": "Group Marketing Form",
           "icon": "👥",
           "url": "https://n8n.premiumzone.cc/form/grpMktgForm"
