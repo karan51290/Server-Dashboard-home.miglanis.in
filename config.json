@@ -47,7 +47,8 @@
         {
           "name": "Invoice & Billing",
           "icon": "📝",
-          "url": "https://app.gstbill.in"
+          "url": "https://app.gstbill.in",
+          "showUrl": true
         },
         {
           "name": "Group Marketing Form",

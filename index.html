@@ -439,8 +439,9 @@
                         `;
                     } else {
                         // Large layout
-                        let contentHtml = `<div class="card-title ${!section.showUrl ? 'wrap-text' : ''}">${item.name}</div>`;
-                        if (section.showUrl && item.url) {
+                        const showUrl = item.showUrl ?? section.showUrl;
+                        let contentHtml = `<div class="card-title ${!showUrl ? 'wrap-text' : ''}">${item.name}</div>`;
+                        if (showUrl && item.url) {
                             contentHtml += `<div class="card-subtitle">${item.url}</div>`;
                         }
                         
