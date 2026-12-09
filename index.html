@@ -4,7 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Karan's Server Dashboard</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+    <meta name="description" content="Central hub for all self-hosted services">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Home">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -230,6 +238,20 @@
                 padding: 1rem;
             }
         }
+
+        .install-btn {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.6rem 1.25rem;
+            font: inherit;
+            font-weight: 600;
+            color: #fff;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+        }
+        .install-btn:hover { filter: brightness(1.15); }
     </style>
 </head>
 <body>
@@ -237,6 +259,7 @@
         <header>
             <h1>Karan's Server Dashboard</h1>
             <p class="subtitle">Central hub for all self-hosted services</p>
+            <button id="install-btn" class="install-btn" type="button">🏠 Install app</button>
         </header>
 
         <div id="dashboard-content">
@@ -482,6 +505,34 @@
             renderDashboard();
             startStatusChecks();
         }
+
+        // --- PWA: service worker + install prompt ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err =>
+                    console.warn('Service worker registration failed:', err));
+            });
+        }
+
+        let deferredInstallPrompt = null;
+        const installBtn = document.getElementById('install-btn');
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            installBtn.style.display = 'inline-block';
+        });
+        installBtn.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            installBtn.style.display = 'none';
+        });
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            installBtn.style.display = 'none';
+            showToast('App installed 🏠');
+        });
 
         bootstrap();
     </script>
