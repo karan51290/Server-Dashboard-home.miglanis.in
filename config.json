@@ -35,6 +35,11 @@
           "name": "WAPCrm",
           "icon": "📱",
           "url": "https://wa.premiumzone.cc/"
+        },
+        {
+          "name": "FreeLLMAPI",
+          "icon": "🖥️",
+          "url": "https://llm.premiumzone.cc/"
         }
       ]
     },
@@ -131,11 +136,6 @@
           "url": "http://192.168.1.111:6801"
         },
         {
-          "name": "FreeLLMAPI",
-          "icon": "🖥️",
-          "url": "http://192.168.1.111:3001"
-        },
-        {
           "name": "CopyParty (File Access)",
           "icon": "📂",
           "url": ""
@@ -167,11 +167,6 @@
           "name": "Aria2",
           "icon": "⬇️",
           "url": "https://dl.miglanis.in"
-        },
-        {
-          "name": "FreeLLMAPI",
-          "icon": "🖥️",
-          "url": "https://llm.miglanis.in"
         },
         {
           "name": "Resilio Sync",
